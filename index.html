@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaVault — Your Shared Gallery</title>
+  <meta name="description" content="A beautiful shared gallery to store, organize, and view your images and videos with friends and family." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <!-- Open Graph -->
+  <meta property="og:title"       content="MediaVault" />
+  <meta property="og:description" content="Your shared media gallery" />
+  <meta property="og:type"        content="website" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<!-- Background orbs -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+</div>
+<!-- ══════════════════════════════════════════════════════════
+     AUTH PAGE
+════════════════════════════════════════════════════════════ -->
+<div id="auth-page" style="display:flex;">
+  <div class="auth-card glass">
+    <div class="auth-logo">
+      <svg width="36" height="36" fill="none" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="url(#ag)"/>
+        <path d="M9 25l6-8 4 5 3-4 5 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="13" cy="13" r="2.5" fill="white"/>
+        <defs>
+          <linearGradient id="ag" x1="0" y1="0" x2="36" y2="36">
+            <stop stop-color="#7c6af7"/>
+            <stop offset="1" stop-color="#f0476c"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      MediaVault
+    </div>
+    <p class="auth-tagline">Your shared gallery for images &amp; videos</p>
+    <!-- Tabs -->
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" data-tab="login"  role="tab" aria-selected="true"  id="tab-login">Sign In</button>
+      <button class="auth-tab"       data-tab="signup" role="tab" aria-selected="false" id="tab-signup">Create Account</button>
+    </div>
+    <!-- Login Form -->
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email</label>
+        <input class="form-input" type="email" id="login-email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input class="form-input" type="password" id="login-password" placeholder="Your password" required autocomplete="current-password" />
+      </div>
+      <button class="btn btn-primary" type="submit" id="login-submit-btn">Sign In</button>
+    </form>
+    <!-- Signup Form -->
+    <form id="signup-form" style="display:none;" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="signup-name">Display Name</label>
+        <input class="form-input" type="text" id="signup-name" placeholder="Your name" required autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="signup-email">Email</label>
+        <input class="form-input" type="email" id="signup-email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="signup-password">Password</label>
+        <input class="form-input" type="password" id="signup-password" placeholder="Min. 6 characters" required autocomplete="new-password" />
+      </div>
+      <button class="btn btn-primary" type="submit" id="signup-submit-btn">Create Account</button>
+    </form>
+  </div>
+</div>
+<!-- ══════════════════════════════════════════════════════════
+     APP SHELL (shown after login)
+════════════════════════════════════════════════════════════ -->
+<div id="app-shell" style="display:none;">
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <a class="header-logo" href="#gallery" aria-label="MediaVault home">
+      <svg width="32" height="32" fill="none" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="url(#ag2)"/>
+        <path d="M9 25l6-8 4 5 3-4 5 7" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="13" cy="13" r="2.5" fill="white"/>
+        <defs>
+          <linearGradient id="ag2" x1="0" y1="0" x2="36" y2="36">
+            <stop stop-color="#7c6af7"/>
+            <stop offset="1" stop-color="#f0476c"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      MediaVault
+    </a>
+    <nav class="header-nav" role="navigation" aria-label="Main navigation">
+      <button class="nav-btn active" data-page="gallery" id="nav-gallery">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        All Media
+      </button>
+      <button class="nav-btn" data-page="albums" id="nav-albums">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Albums
+      </button>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-primary btn-sm" id="header-upload-btn" aria-label="Upload media">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload
+      </button>
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <!-- icon injected by JS -->
+      </button>
+      <div class="avatar" id="user-avatar" role="button" tabindex="0" aria-label="User menu" aria-haspopup="true" aria-expanded="false">U</div>
+    </div>
+  </header>
+  <!-- User dropdown -->
+  <div class="glass dropdown" id="user-dropdown" role="menu" aria-labelledby="user-avatar">
+    <div class="dropdown-user">
+      <div class="dropdown-user-name" id="dd-user-name">User</div>
+      <div class="dropdown-user-email" id="dd-user-email">user@example.com</div>
+    </div>
+    <button class="dropdown-item danger" id="logout-btn" role="menuitem">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+  </div>
+  <!-- ── Pages ───────────────────────────────────────────── -->
+  <main class="main-content" role="main">
+    <!-- Gallery Page -->
+    <section id="page-gallery" class="page active" aria-label="All media gallery">
+      <div class="gallery-hero">
+        <div class="gallery-hero-text">
+          <h1>Your <span>Gallery</span></h1>
+          <p>All images and videos shared by everyone</p>
+        </div>
+        <button class="btn btn-primary" id="hero-upload-btn" aria-label="Upload media">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Media
+        </button>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" type="search" id="gallery-search" placeholder="Search media…" aria-label="Search media" />
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter media">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="images">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Images
+          </button>
+          <button class="pill" data-filter="videos">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10l4.553-2.069A1 1 0 0 1 21 8.87v6.26a1 1 0 0 1-1.447.894L15 14"/><rect x="1" y="6" width="14" height="12" rx="2"/></svg>
+            Videos
+          </button>
+        </div>
+      </div>
+      <div class="gallery-section">
+        <div class="gallery-grid" id="gallery-grid" role="list" aria-label="Media grid"></div>
+      </div>
+    </section>
+    <!-- Albums Page -->
+    <section id="page-albums" class="page" aria-label="Albums">
+      <div class="gallery-hero">
+        <div class="gallery-hero-text">
+          <h1>Your <span>Albums</span></h1>
+          <p>Organize your media into folders</p>
+        </div>
+      </div>
+      <div class="albums-grid" id="albums-grid" role="list" aria-label="Albums grid"></div>
+    </section>
+    <!-- Album Detail Page -->
+    <section id="page-album-detail" class="page" aria-label="Album detail">
+      <div class="gallery-hero">
+        <div class="gallery-hero-text">
+          <h1 id="album-detail-name">Album</h1>
+          <p>
+            <a href="#albums" style="color:var(--accent-light);text-decoration:none;font-size:0.875rem;">
+              ← Back to Albums
+            </a>
+          </p>
+        </div>
+        <button class="btn btn-primary" id="album-detail-upload-btn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload to Album
+        </button>
+      </div>
+      <div class="gallery-section">
+        <div class="gallery-grid" id="album-detail-grid" role="list" aria-label="Album media grid"></div>
+      </div>
+    </section>
+  </main>
+  <!-- ══════════════════════════════════════════════════════
+       UPLOAD MODAL
+  ════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="upload-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal glass">
+      <div class="modal-header">
+        <h2 class="modal-title" id="upload-modal-title">Upload Media</h2>
+        <button class="btn-icon" id="upload-close-btn" aria-label="Close upload modal">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="upload-album-select">Upload to Album</label>
+        <select class="form-input" id="upload-album-select" aria-label="Select album"></select>
+      </div>
+      <div class="upload-zone" id="upload-drop-zone" role="button" tabindex="0" aria-label="Drop files here or click to browse">
+        <div class="upload-zone-icon" aria-hidden="true">📁</div>
+        <h3>Drop files here</h3>
+        <p>or click to browse · Images & Videos supported</p>
+        <input type="file" id="upload-file-input" multiple accept="image/*,video/*" style="display:none" aria-hidden="true" />
+      </div>
+      <div class="upload-queue" id="upload-queue" role="list" aria-label="Upload queue"></div>
+      <div style="display:flex; gap:12px; margin-top:16px;">
+        <button class="btn btn-secondary" id="upload-cancel-really-btn" style="flex:1" onclick="document.getElementById('upload-modal-overlay').classList.remove('open')">Cancel</button>
+        <button class="btn btn-primary" id="upload-submit-btn" style="flex:2" disabled>Upload</button>
+      </div>
+    </div>
+  </div>
+  <!-- ══════════════════════════════════════════════════════
+       CREATE ALBUM MODAL
+  ════════════════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="album-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="album-modal-title">
+    <div class="modal glass" style="max-width:400px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="album-modal-title">New Album</h2>
+        <button class="btn-icon" id="album-close-btn" aria-label="Close album modal" onclick="document.getElementById('album-modal-overlay').classList.remove('open')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="album-create-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="album-name-input">Album Name</label>
+          <input class="form-input" type="text" id="album-name-input" placeholder="e.g. Summer 2025" required />
+        </div>
+        <div style="display:flex; gap:12px; margin-top:8px;">
+          <button type="button" class="btn btn-secondary" id="album-cancel-btn" style="flex:1">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="album-create-btn" style="flex:2">Create Album</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- ══════════════════════════════════════════════════════
+       LIGHTBOX
+  ════════════════════════════════════════════════════════ -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer">
+    <div class="lightbox-top-bar">
+      <span class="lightbox-title" id="lb-title"></span>
+      <div class="lightbox-actions">
+        <button class="action-btn btn-download" id="lb-download" title="Download" aria-label="Download">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="action-btn" id="lb-close" title="Close" aria-label="Close lightbox">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-media-wrap">
+      <button class="lightbox-nav prev" id="lb-prev" aria-label="Previous media">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img class="lightbox-img" id="lb-image" src="" alt="" />
+      <video class="lightbox-video" id="lb-video" src="" controls style="display:none"></video>
+      <button class="lightbox-nav next" id="lb-next" aria-label="Next media">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-footer">
+      <span class="lightbox-counter" id="lb-counter"></span>
+    </div>
+  </div>
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+</div><!-- #app-shell -->
+<!-- ── Scripts ──────────────────────────────────────────── -->
+<script type="module" src="app.js"></script>
+<script>
+  // Wire up some inline IDs that need direct access before module loads
+  document.addEventListener("DOMContentLoaded", () => {
+    // Hero upload button
+    document.getElementById("hero-upload-btn")?.addEventListener("click", () => {
+      // Will call openUploadModal once module is loaded — defer via custom event
+      window.dispatchEvent(new CustomEvent("mv:open-upload"));
+    });
+    document.getElementById("album-detail-upload-btn")?.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("mv:open-upload"));
+    });
+  });
+</script>
+</body>
+</html>
